@@ -14,9 +14,12 @@ Role Variables
 
 # user list whose purpose is to make sure the gecos field is update so
 # the name properly appears under lightdm's user dropdown
+
 setup_i3_gui_users:
-  - username:
-    gecos:
+  - username: rich
+    gecos: "Rich"
+    super_key: Mod4
+    wallpaper: 7drops.jpg
 
 # Path to the document listing shortcut definitions that is copied to user's
 # home directory
@@ -65,9 +68,11 @@ Example Playbook
     - hosts: servers
       vars:
 
-        setup_i3_gui_user:
-          - username: rich
-            gecos: "Rich"
+      setup_i3_gui_users:
+        - username: rich
+          gecos: "Rich"
+          super_key: Mod4
+          wallpaper: 7drops.jpg
 
       roles:
          - name: setup-i3
